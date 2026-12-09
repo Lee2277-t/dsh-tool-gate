@@ -7,5 +7,5 @@
 #   debug:         打印每次放行
 - insert:
     - id: tool-gate
-      name: dsh-tool-gate
+      name: @lee2277/dsh-tool-gate
       config: {}
