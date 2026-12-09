@@ -1,5 +1,5 @@
 {
-  "name": "dsh-tool-gate",
+  "name": "@lee2277/dsh-tool-gate",
   "version": "0.3.2",
   "private": true,
   "type": "module",
