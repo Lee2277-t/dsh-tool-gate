@@ -1,0 +1,11 @@
+# dsh-tool-gate — 会话级工具门控。
+# 会话开始时隐藏默认门控的工具；消息命中意图、或模型真的调用过之后放行。
+# 配置项：
+#   gated:         要隐藏的工具名（默认 free-search 的 8 个）
+#   alwaysVisible: 永远不隐藏的（默认 advanced_search）
+#   rules:         追加规则 [{ pattern: "正则", tools: ["tool_name"] }]
+#   debug:         打印每次放行
+- insert:
+    - id: tool-gate
+      name: dsh-tool-gate
+      config: {}

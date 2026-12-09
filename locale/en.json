@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tool gate",
+    "description": "Hides the tools a session will not use, and reveals them when the conversation needs them."
+  }
+}
