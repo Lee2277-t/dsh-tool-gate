@@ -153,3 +153,7 @@ state.offPreStep = agent.ctx.on("agent/pre-step", onPreStep(state))
 ```
 
 `node tools/stats-report.mjs` 汇总：没放行的会话占比、首次放行轮次分布、平均隐藏数，以及晚放行（>10 轮）名单——那几个最值得单独看，因为重建发生在历史很长的时候。
+
+## 关于 npm 上的同名包
+
+npm 上的 `dsh-tool-gate` 不是本仓库发布的。本项目通过 DSH 插件目录或 `git clone` 安装，请不要从 npm 安装同名包。

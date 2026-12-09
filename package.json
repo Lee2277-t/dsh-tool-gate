@@ -19,11 +19,22 @@
     "tools/*.mjs"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" }
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2"
   },
-  "keywords": ["dsh-plugin", "tools", "context", "tool-gating"],
-  "license": "MIT"
+  "keywords": [
+    "dsh-plugin",
+    "tools",
+    "context",
+    "tool-gating"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lee2277-t/dsh-tool-gate.git"
+  }
 }
