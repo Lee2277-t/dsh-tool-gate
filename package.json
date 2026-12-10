@@ -1,9 +1,11 @@
 {
   "name": "@lee2277/dsh-tool-gate",
   "version": "0.3.2",
-  "private": true,
   "type": "module",
   "description": "Hide the tools a session will not use, and reveal them when the conversation needs them.",
+  "scripts": {
+    "test": "node --test"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -33,6 +35,7 @@
     "tool-gating"
   ],
   "license": "MIT",
+  "author": "Lee2277-t",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lee2277-t/dsh-tool-gate.git"

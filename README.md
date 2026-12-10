@@ -6,7 +6,7 @@
 # profile 的 cordis.patch.yml（或用市场「安装」页填本仓库 GitHub 地址）
 - insert:
     - id: tool-gate
-      name: dsh-tool-gate
+      name: '@lee2277/dsh-tool-gate'
 ```
 
 本插件是标准 DSH bundle：`package.json` 里声明了 `dsh.bundle.patch`，安装后由宿主在每次启动时按 `cordis.patch.yml` 挂载。不需要构建步骤，没有运行时依赖。
