@@ -27,10 +27,19 @@ if (rows.length === 0) {
   process.exit(0)
 }
 
-const never = rows.filter((row) => row.reveals === 0)
-const revealed = rows.filter((row) => row.reveals > 0)
-const totalTurns = rows.reduce((sum, row) => sum + row.turns, 0)
-const totalSaved = rows.reduce((sum, row) => sum + row.savingsPerTurn * row.turns, 0)
+// 同一个会话会有多条滚动记录（首轮 + 每 5 轮 + 卸载时各一条），按 sessionId 取最新。
+const bySession = new Map()
+for (const row of rows) {
+  const key = typeof row.sessionId === "string" ? row.sessionId : `anon-${rows.indexOf(row)}`
+  const prev = bySession.get(key)
+  if (!prev || (row.turns ?? 0) >= (prev.turns ?? 0)) bySession.set(key, row)
+}
+const sessions = [...bySession.values()]
+
+const never = sessions.filter((row) => row.reveals === 0)
+const revealed = sessions.filter((row) => row.reveals > 0)
+const totalTurns = sessions.reduce((sum, row) => sum + row.turns, 0)
+const totalSaved = sessions.reduce((sum, row) => sum + row.savingsPerTurn * row.turns, 0)
 
 const bucket = (turn) => (turn <= 1 ? "第1轮" : turn <= 5 ? "2-5轮" : turn <= 10 ? "6-10轮" : "10轮以后")
 const buckets = new Map()

@@ -658,6 +658,15 @@ export function apply(ctx, config) {
         } catch (error) {
           logger.warn(`[tool-gate] 判定失败：${error?.message ?? error}`)
         }
+        // 长会话可能几天都不 dispose，只在卸载时记账会让账本永远是空的。
+        // 首轮 + 每 5 轮补一条滚动记录，报告按 sessionId 取最新一条去重。
+        if (state.turns === 1 || state.turns % 5 === 0) {
+          try {
+            recordStats(state, "turn")
+          } catch {
+            // 记账失败不影响门控
+          }
+        }
       }
       return next()
     }

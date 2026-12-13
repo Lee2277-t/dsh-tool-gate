@@ -1,6 +1,6 @@
 {
   "name": "@lee2277/dsh-tool-gate",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "description": "Hide the tools a session will not use, and reveal them when the conversation needs them.",
   "scripts": {
@@ -43,5 +43,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lee2277-t/dsh-tool-gate.git"
+  },
+  "homepage": "https://github.com/Lee2277-t/dsh-tool-gate#readme",
+  "bugs": {
+    "url": "https://github.com/Lee2277-t/dsh-tool-gate/issues"
   }
 }
