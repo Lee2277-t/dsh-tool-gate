@@ -1,0 +1,21 @@
+# dsh-tool-gate
+
+> Zero-dependency DeepSeek Harness (DSH) bundle plugin (`@lee2277/dsh-tool-gate`) for session-level monotonic tool gating to reduce per-turn tool schema tokens without invalidating prompt/prefix caches.
+
+## Install
+
+```yaml
+# profile cordis.patch.yml
+- insert:
+    - id: tool-gate
+      name: '@lee2277/dsh-tool-gate'
+```
+
+Or via CLI: `dsh plugin --profile <profile> add github:Lee2277-t/dsh-tool-gate`.
+
+## Design Rules
+
+- Uses native `ctx.tools.restrict({ deny })` on `agent.ctx` without modifying target plugins.
+- Add-only within a session so request prefixes remain cache-friendly.
+- Core tools listed in `NEVER_GATE` are never hidden; called tools stay visible permanently.
+- Persists revealed tools to `$DSH_HOME/tool-gate/reveals.json` (30-day expiry) and session metrics to `$DSH_HOME/tool-gate/stats.jsonl`.
