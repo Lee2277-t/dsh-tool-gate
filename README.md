@@ -1,8 +1,25 @@
-# dsh-tool-gate
+# tool-gate
 
 **中文** · [English](README.en.md)
 
-## 安装
+> 原名 `dsh-tool-gate`（npm 包名 `@lee2277/dsh-tool-gate` 保持兼容，旧 GitHub 地址自动 301 跳转）。现已提供跨宿主纯 JS 门控引擎（`lib/gate-engine.js`）+ 全宿主通用 stdio MCP 服务（`bin/mcp-server.mjs` + `server.json`）+ DSH 原生 bundle 插件。
+
+## 全宿主 MCP 接入（Antigravity / Claude Code / Codex / Cursor / OpenCode / DSH）
+
+```json
+{
+  "mcpServers": {
+    "tool-gate": {
+      "command": "node",
+      "args": ["/path/to/tool-gate/bin/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+暴露 5 个工具：`tool_gate_suggest`（意图匹配并单调放行）、`tool_gate_reveal`、`tool_gate_status`、`tool_gate_reset`、`tool_gate_export_policy`（导出可移植 JSON 策略）。状态保存在 `$TOOL_GATE_HOME/reveals.json`（兼容 `$DSH_HOME/tool-gate/reveals.json`），缺省退回内存。也可以在任意 Node 项目直接 `import { createGateEngine } from '@lee2277/dsh-tool-gate/engine'`。
+
+## 安装（DSH 插件）
 
 ```yaml
 # profile 的 cordis.patch.yml（或用市场「安装」页填本仓库 GitHub 地址）

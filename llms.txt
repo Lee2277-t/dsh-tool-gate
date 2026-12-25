@@ -1,21 +1,22 @@
-# dsh-tool-gate
+# tool-gate
 
-> Zero-dependency DeepSeek Harness (DSH) bundle plugin (`@lee2277/dsh-tool-gate`) for session-level monotonic tool gating to reduce per-turn tool schema tokens without invalidating prompt/prefix caches.
+> Zero-dependency session-level monotonic tool gating engine (formerly `dsh-tool-gate`, npm name `@lee2277/dsh-tool-gate` preserved). Reduces per-turn tool schema tokens without invalidating prompt/prefix caches. Works across **all AI harnesses** via its universal stdio MCP server (`bin/mcp-server.mjs`), direct JS import (`lib/gate-engine.js`), and as a DeepSeek Harness (DSH) bundle plugin.
 
-## Install
+## Entrypoints
 
-```yaml
-# profile cordis.patch.yml
-- insert:
-    - id: tool-gate
-      name: '@lee2277/dsh-tool-gate'
-```
-
-Or via CLI: `dsh plugin --profile <profile> add github:Lee2277-t/dsh-tool-gate`.
+- **Universal MCP Server (Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH)**: `node bin/mcp-server.mjs`
+  - Supports stdio JSON-RPC 2.0 (NDJSON and `Content-Length` framing).
+  - Exposes `tool_gate_suggest`, `tool_gate_reveal`, `tool_gate_status`, `tool_gate_reset`, and `tool_gate_export_policy`.
+  - Persists reveals to `$TOOL_GATE_HOME/reveals.json` (or `$DSH_HOME/tool-gate/reveals.json`, 30-day expiry) with in-memory fallback.
+- **Standalone JS Engine**: `import { createGateEngine, DEFAULT_GATED, NEVER_GATE, DEFAULT_RULES } from './lib/gate-engine.js'`
+- **DSH Plugin**: `dsh plugin --profile <profile> add github:Lee2277-t/tool-gate`
 
 ## Design Rules
 
-- Uses native `ctx.tools.restrict({ deny })` on `agent.ctx` without modifying target plugins.
 - Add-only within a session so request prefixes remain cache-friendly.
-- Core tools listed in `NEVER_GATE` are never hidden; called tools stay visible permanently.
-- Persists revealed tools to `$DSH_HOME/tool-gate/reveals.json` (30-day expiry) and session metrics to `$DSH_HOME/tool-gate/stats.jsonl`.
+- Core tools listed in `NEVER_GATE` are never hidden; called or revealed tools stay visible permanently.
+- In DSH, uses native `ctx.tools.restrict({ deny })` on `agent.ctx` without modifying target plugins.
+
+## Tests
+
+- `node --test "test/*.test.mjs"`

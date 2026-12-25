@@ -1,18 +1,24 @@
 {
   "name": "@lee2277/dsh-tool-gate",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "type": "module",
-  "description": "Hide the tools a session will not use, and reveal them when the conversation needs them.",
+  "description": "Session-level monotonic tool gating engine (universal MCP server + JS library + DSH plugin): hide tools a session will not use, and reveal them when the conversation needs them.",
+  "bin": {
+    "tool-gate-mcp": "./bin/mcp-server.mjs"
+  },
   "scripts": {
     "test": "node --test"
   },
   "exports": {
     ".": "./index.js",
+    "./engine": "./lib/gate-engine.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "bin",
+    "lib",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -42,10 +48,10 @@
   "author": "Lee2277-t",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lee2277-t/dsh-tool-gate.git"
+    "url": "git+https://github.com/Lee2277-t/tool-gate.git"
   },
-  "homepage": "https://github.com/Lee2277-t/dsh-tool-gate#readme",
+  "homepage": "https://github.com/Lee2277-t/tool-gate#readme",
   "bugs": {
-    "url": "https://github.com/Lee2277-t/dsh-tool-gate/issues"
+    "url": "https://github.com/Lee2277-t/tool-gate/issues"
   }
 }
