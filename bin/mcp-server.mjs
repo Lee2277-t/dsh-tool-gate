@@ -6,7 +6,7 @@
 import { createGateEngine } from '../lib/gate-engine.js'
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'tool-gate', version: '0.4.0' }
+const SERVER_INFO = { name: 'tool-gate', version: '0.4.1' }
 const MAX_FRAME_BYTES = 8 * 1024 * 1024
 
 const engine = createGateEngine()

@@ -36,7 +36,8 @@ for (const row of rows) {
 }
 const sessions = [...bySession.values()]
 
-const never = sessions.filter((row) => row.reveals === 0)
+const never = sessions.filter((row) => row.reveals === 0 && (row.shown?.length ?? 0) === 0)
+const seeded = sessions.filter((row) => row.reveals === 0 && (row.shown?.length ?? 0) > 0)
 const revealed = sessions.filter((row) => row.reveals > 0)
 const totalTurns = sessions.reduce((sum, row) => sum + row.turns, 0)
 const totalSaved = sessions.reduce((sum, row) => sum + row.savingsPerTurn * row.turns, 0)
@@ -48,15 +49,16 @@ for (const row of revealed) {
   buckets.set(key, (buckets.get(key) ?? 0) + 1)
 }
 
-console.log(`会话 ${rows.length} 个，共 ${totalTurns} 轮`)
-console.log(`全程没放行：${never.length} 个（${((100 * never.length) / rows.length).toFixed(0)}%）`)
-console.log(`放行过：${revealed.length} 个`)
+console.log(`去重后 ${sessions.length} 个会话（原始 ${rows.length} 条记录），共 ${totalTurns} 轮`)
+console.log(`全程没放行：${never.length} 个（${((100 * never.length) / sessions.length).toFixed(0)}%）`)
+console.log(`之前放行过、记忆接上的：${seeded.length} 个`)
+console.log(`本周期内放过行的：${revealed.length} 个`)
 for (const key of ["第1轮", "2-5轮", "6-10轮", "10轮以后"]) {
   const count = buckets.get(key) ?? 0
   if (count > 0) console.log(`  首次放行在 ${key}：${count} 个`)
 }
-console.log(`平均隐藏 ${(rows.reduce((sum, row) => sum + row.hidden, 0) / rows.length).toFixed(1)} 个工具，` +
-  `${Math.round(rows.reduce((sum, row) => sum + row.savingsPerTurn, 0) / rows.length)} tokens/轮`)
+console.log(`平均隐藏 ${(sessions.reduce((sum, row) => sum + row.hidden, 0) / sessions.length).toFixed(1)} 个工具，` +
+  `${Math.round(sessions.reduce((sum, row) => sum + row.savingsPerTurn, 0) / sessions.length)} tokens/轮`)
 
 const late = revealed.filter((row) => (row.firstRevealTurn ?? 0) > 10)
 if (late.length > 0) {

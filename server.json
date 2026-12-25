@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lee2277-t/tool-gate",
   "description": "Cross-harness monotonic session tool-gating engine & policy exporter via universal stdio MCP & DSH bundle.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "repository": { "url": "https://github.com/Lee2277-t/tool-gate", "source": "github" },
-  "packages": [{ "registryType": "npm", "identifier": "@lee2277/dsh-tool-gate", "version": "0.4.0", "transport": { "type": "stdio" } }]
+  "packages": [{ "registryType": "npm", "identifier": "@lee2277/dsh-tool-gate", "version": "0.4.1", "transport": { "type": "stdio" } }]
 }

@@ -40,8 +40,7 @@ const DEFAULT_GATED = [
   "schedule_edit",
   "schedule_list",
   "schedule_view",
-  "cordis_inspect_list",
-  "cordis_inspect_query",
+  "cordis_inspect",
   "subagent_fork",
   "list_subagent_models",
   "codex_dispatch",
@@ -122,7 +121,7 @@ const DEFAULT_RULES = [
   },
   // ---- 核心大件：每组一句话，宁可多放不可少放（这些是能力型工具，藏错了模型会答"我没有这个能力"）----
   {
-    tools: ["plugin_manager", "cordis_inspect_list", "cordis_inspect_query"],
+    tools: ["plugin_manager", "cordis_inspect"],
     re: /(插件|plugin|bundle|扩展包|装个.{0,4}(东西|工具)|服务清单|事件清单|工具清单|inspect)/i,
   },
   {
@@ -370,25 +369,41 @@ export function apply(ctx, config) {
       state.restriction = null
     }
 
+    /**
+     * 读该 scope 可见的工具定义（agent 视角）。
+     * DSH 0.3 起 tools 服务改版：definitions(scope) / schemas(scope) 取消，
+     * 换成 getAll(scope)；旧版 (.definitions) 仍兼容。
+     */
+    const listAll = (agent) => {
+      if (typeof tools.getAll === "function") return tools.getAll(agent)
+      if (typeof tools.definitions === "function") return tools.definitions(agent)
+      throw new Error("tools service: no getAll()/definitions()")
+    }
+
     /** 该 agent 当前可见的工具数；拿不到就返回 null，自检据此跳过。 */
     const countVisible = (agent) => {
       try {
-        return tools.definitions(agent).length
+        return listAll(agent).length
       } catch {
         return null
       }
     }
 
     /**
-     * 估算被隐藏工具每轮占的 tokens：用投影后的模型可见 schema（name/description/parameters），
+     * 估算被隐藏工具每轮占的 tokens：用模型可见 schema（name/description/parameters），
      * 按 ASCII 3.5 字/token 折算。只为日志好看，拿不到就返回 0，不影响门控本身。
      */
     const estimateTokens = (agent, names) => {
       try {
         const wanted = new Set(names)
         let chars = 0
-        for (const schema of tools.schemas(agent)) {
-          if (wanted.has(schema.name)) chars += JSON.stringify(schema).length
+        for (const definition of listAll(agent)) {
+          if (!wanted.has(definition.name)) continue
+          chars += JSON.stringify({
+            name: definition.name,
+            description: definition.description,
+            parameters: definition.parameters,
+          }).length
         }
         return chars > 0 ? Math.round(chars / 3.5) : 0
       } catch {
@@ -398,10 +413,10 @@ export function apply(ctx, config) {
 
     // 配置里写了、但当前根本没有注册的工具：只提示一次，不参与门控。
     try {
-      const knownGlobal = new Set(tools.definitions().map((definition) => definition.name))
+      const knownGlobal = new Set(listAll().map((definition) => definition.name))
       for (const agent of sctx.get("agents")?.list?.() ?? []) {
         try {
-          for (const definition of tools.definitions(agent)) knownGlobal.add(definition.name)
+          for (const definition of listAll(agent)) knownGlobal.add(definition.name)
         } catch {
           // 单个 agent 读不到就跳过
         }
@@ -415,13 +430,14 @@ export function apply(ctx, config) {
     }
 
     const refresh = (state) => {
-      // 已知工具名 = 该 agent 挂载时的快照 ∪ 全局表。
-      // 不能直接用 definitions(state.agent)：上一次的限制还在时，被藏的工具已经不在视图里，
-      // 会算出更小的 deny，然后陷入"藏→放开→再藏"的来回抖动。
-      let known
+      // 已知工具名 = attach 快照 ∪ 当前 agent 视图 ∪ 全局表。
+      // 不能直接用当前限制下的视图：被藏的工具已经不在里面，会越算越小（抖动）。
+      // 0.3.0 的 deny 虽然接受任意名字（不报错），但把不存在的名字算进 deny 会夸大
+      // 隐藏数量、并把自检计数弄错，所以仍然按 known 过滤。
+      const known = new Set(state.knownBase ?? [])
       try {
-        known = new Set(state.knownBase ?? [])
-        for (const definition of tools.definitions()) known.add(definition.name)
+        for (const definition of listAll(state.agent)) known.add(definition.name)
+        for (const definition of listAll()) known.add(definition.name)
       } catch (error) {
         logger.warn(`[tool-gate] 读取工具表失败：${error?.message ?? error}`)
         return
@@ -497,7 +513,7 @@ export function apply(ctx, config) {
       // 是跟随预设挂在 agent 上的，全局 definitions() 里看不到它们。
       let knownBase = []
       try {
-        knownBase = tools.definitions(agent).map((definition) => definition.name)
+        knownBase = listAll(agent).map((definition) => definition.name)
       } catch {
         knownBase = []
       }

@@ -1,6 +1,6 @@
 {
   "name": "@lee2277/dsh-tool-gate",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "description": "Session-level monotonic tool gating engine (universal MCP server + JS library + DSH plugin): hide tools a session will not use, and reveal them when the conversation needs them.",
   "bin": {

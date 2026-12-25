@@ -25,7 +25,7 @@ const cases = [
   ["经常去github找东西，项目结束后会传到github", ["platform_search"], "混说-仍检索"],
   // 核心大件：能力型工具，宁可多放
   ["每天九点提醒我看一次构建", ["schedule_list", "schedule_view", "schedule_create", "schedule_edit"], "定时任务"],
-  ["装个插件试试", ["cordis_inspect_list", "cordis_inspect_query", "plugin_manager"], "插件管理"],
+  ["装个插件试试", ["cordis_inspect", "plugin_manager"], "插件管理"],
   ["用 workflow 跑一遍再汇总", ["subagent_fork", "workflow"], "工作流"],
   ["这段视频是怎么剪的", ["video_analyze", "video_ask", "video_probe"], "视频分析"],
   ["这个压缩包验一下有没有坏", ["zip_list", "zip_verify"], "压缩包"],
